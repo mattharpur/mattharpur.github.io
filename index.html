@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew Harpur | Software Engineer</title>
+<meta name="description" content="Matthew Harpur, Computer Science graduate (University of Georgia) building full-stack and iOS software. Java, Python, TypeScript, Swift.">
+
+<!-- Social preview. Update the URL after you know your GitHub Pages address. -->
+<meta property="og:title" content="Matthew Harpur | Software Engineer">
+<meta property="og:description" content="CS graduate building full-stack and iOS software. Shipped a production SaaS platform solo.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128187;</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main">
+
+  <!-- ── Hero: split-field, portrait straddling the seam ──── -->
+  <section class="hero" id="top">
+    <header class="nav">
+      <a class="nav__brand" href="#top">matt harpur</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </header>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__title">Software<br>Engineer<span class="hero__dot">.</span></h1>
+        <p class="hero__tagline">
+          I build full-stack and iOS software,
+          from Postgres schemas to SwiftUI clients.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--black" href="mailto:mattharpur@outlook.com">Email me</a>
+          <a class="btn btn--ghost" href="https://github.com/mattharpur" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--ghost" href="https://linkedin.com/in/mattharpur" target="_blank" rel="noopener">LinkedIn</a>
+          <!-- Drop a PDF export at assets/Matthew_Harpur_Resume.pdf and change this href to match. -->
+          <a class="btn btn--ghost" href="assets/Matthew_Harpur_Resume.docx" download>Résumé</a>
+        </div>
+        <div class="hero__facts">
+          <p>Computer Science, University of Georgia, class of 2026.</p>
+          <p>Founded and shipped Repora, a funded coaching platform, solo.</p>
+        </div>
+      </div>
+
+      <figure class="hero__media">
+        <img
+          src="assets/portrait.jpg"
+          srcset="assets/portrait-small.jpg 640w, assets/portrait.jpg 1067w"
+          sizes="(max-width: 900px) 82vw, 400px"
+          width="1067" height="1600"
+          alt="Matthew Harpur at the UGA Arch in graduation regalia"
+          fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── About ────────────────────────────────────────────── -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">01</span> About</h2>
+      <div class="about">
+        <div class="about__text">
+          <p>
+            I'm a Computer Science graduate from the <strong>University of Georgia</strong> (B.S., August 2026)
+            with full-stack and mobile development experience across Java, Python, JavaScript, and Swift.
+          </p>
+          <p>
+            Most of what I know I learned by shipping: I built and released a production SaaS platform solo,
+            spanning a SwiftUI iOS client, a Postgres backend with row-level security, and a FastAPI service
+            layer. I'm looking for an entry-level software engineering role in the Atlanta metro.
+          </p>
+          <p class="about__coursework">
+            <span class="label">Coursework</span>
+            Data Structures · Algorithms · Database Management · Computer Networks · Systems Programming ·
+            Software Engineering · Computer Architecture · Theory of Computing · Web Development ·
+            Human-Computer Interaction · Discrete Mathematics · Numerical Simulations
+          </p>
+        </div>
+
+        <div class="about__skills">
+          <div class="skillgroup">
+            <h3>Languages</h3>
+            <ul class="chips">
+              <li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li>
+              <li>Swift</li><li>C</li><li>C++</li><li>SQL</li><li>MATLAB</li>
+            </ul>
+          </div>
+          <div class="skillgroup">
+            <h3>Frontend</h3>
+            <ul class="chips">
+              <li>React</li><li>SwiftUI</li><li>HTML/CSS</li>
+            </ul>
+          </div>
+          <div class="skillgroup">
+            <h3>Backend &amp; Data</h3>
+            <ul class="chips">
+              <li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>Supabase</li>
+              <li>MongoDB</li><li>REST APIs</li><li>Row-level security</li>
+            </ul>
+          </div>
+          <div class="skillgroup">
+            <h3>Tools &amp; Practices</h3>
+            <ul class="chips">
+              <li>Git/GitHub</li><li>Docker</li><li>Xcode</li><li>VS Code</li>
+              <li>Postman</li><li>Agile/Scrum</li><li>Linux/Unix</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Experience ───────────────────────────────────────── -->
+  <section class="section section--alt" id="experience">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">02</span> Experience</h2>
+
+      <article class="entry">
+        <header class="entry__head">
+          <div>
+            <h3 class="entry__role">Founder &amp; Sole Engineer</h3>
+            <p class="entry__org">Repora LLC &nbsp;·&nbsp; Woodstock, GA</p>
+          </div>
+          <p class="entry__date">May 2026 – Aug 2026</p>
+        </header>
+        <ul class="entry__points">
+          <li>
+            Founded Repora LLC and built the product solo: iOS app, web client, and backend. Took it
+            from first commit to a shipped platform as the only engineer.
+          </li>
+          <li>
+            Selected for funding through UGA's Franklin CREATE Entrepreneurship Program.
+          </li>
+          <li>
+            Restructured the product around a coach-in-the-loop model after concluding fully-automated
+            programming couldn't handle individualization, a call that meant rebuilding the workout
+            builder and scheduling flows rather than defending the original design.
+          </li>
+          <li>
+            Treated per-user cost as a product constraint, routing AI requests across models by task
+            complexity so generation stayed affordable without giving up quality on the hard cases.
+          </li>
+          <li>
+            Owned every non-engineering function the product needed: scope, roadmap, and the decision
+            of what not to build.
+          </li>
+        </ul>
+        <p class="entry__aside">
+          The engineering behind it (multi-tenant Postgres, auth, and the AI layer)
+          is in <a href="#projects">Projects</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Projects ─────────────────────────────────────────── -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">03</span> Projects</h2>
+
+      <!--
+        GitHub links: every repo below is currently PRIVATE, so these links 404 for
+        anyone but you. Make a repo public before you ship, or delete its link.
+      -->
+      <div class="cards">
+
+        <article class="card card--featured">
+          <div class="card__head">
+            <div>
+              <div class="card__meta">
+                <span class="tag">Featured</span> Solo build · 2026
+              </div>
+              <h3 class="card__title">Repora: coaching platform</h3>
+            </div>
+            <ul class="card__links">
+              <li><a href="https://github.com/mattharpur/Repora-App-iOS" target="_blank" rel="noopener">iOS repo ↗</a></li>
+              <li><a href="https://github.com/mattharpur/repora-app-web" target="_blank" rel="noopener">Web repo ↗</a></li>
+            </ul>
+          </div>
+
+          <p>
+            A SwiftUI iOS client and a React web client over a FastAPI service layer, backed by Supabase
+            (Postgres, Auth). Built end to end by me: schema, API, both clients.
+          </p>
+
+          <ul class="specs">
+            <li>
+              <h4>Multi-tenant Postgres</h4>
+              <p>
+                Row-level security policies and <code>SECURITY DEFINER</code> triggers enforce per-coach data
+                isolation, so coaches and their clients share one Postgres instance with no cross-tenant
+                exposure.
+              </p>
+            </li>
+            <li>
+              <h4>Auth &amp; credential handling</h4>
+              <p>
+                k-anonymity breach checking against the HaveIBeenPwned API at signup, validating
+                passwords without sending credentials or full hashes to a third party. Paired with bcrypt
+                hashing, TLS, and iOS Keychain session persistence.
+              </p>
+            </li>
+            <li>
+              <h4>AI program generation</h4>
+              <p>
+                Claude API integration for training program generation, routing requests across models by
+                task complexity to control per-request cost while holding output quality on complex
+                generations.
+              </p>
+            </li>
+          </ul>
+
+          <ul class="chips chips--tech">
+            <li>SwiftUI</li><li>FastAPI</li><li>PostgreSQL</li><li>Supabase</li><li>React</li><li>Claude API</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__meta">React · Fall 2025</div>
+              <h3 class="card__title">Movie Theater E-Booking</h3>
+            </div>
+            <!-- No repo found under your account; this one is likely on a teammate's. Add the URL or delete this list. -->
+            <ul class="card__links">
+              <li><a href="https://github.com/mattharpur" target="_blank" rel="noopener">GitHub ↗</a></li>
+            </ul>
+          </div>
+          <p>
+            Full-stack reservation system with secure authentication, seat selection, and ticket purchasing.
+            Coordinated a 5-person team using Git feature branches and pull request review.
+          </p>
+          <ul class="chips chips--tech">
+            <li>React</li><li>Auth</li><li>Team of 5</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__meta">React · Node.js · Spring 2025</div>
+              <h3 class="card__title">UGA Dining Hall Macro Tracker</h3>
+            </div>
+            <!-- No repo found under your account; this one is likely on a teammate's. Add the URL or delete this list. -->
+            <ul class="card__links">
+              <li><a href="https://github.com/mattharpur" target="_blank" rel="noopener">GitHub ↗</a></li>
+            </ul>
+          </div>
+          <p>
+            React web app for logging dining hall meals and tracking daily macronutrient totals, with user
+            accounts and food entries persisted to a backend database. Designed the data model so a single
+            user-created food could be reused across meals and rolled up into daily intake totals.
+          </p>
+          <p class="card__note">
+            Built as one of four developers, dividing frontend and backend work and integrating through a
+            shared REST API.
+          </p>
+          <ul class="chips chips--tech">
+            <li>React</li><li>Node.js</li><li>REST API</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Leadership ───────────────────────────────────────── -->
+  <section class="section section--alt" id="leadership">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">04</span> Leadership</h2>
+      <article class="entry">
+        <header class="entry__head">
+          <div>
+            <h3 class="entry__role">President</h3>
+            <p class="entry__org">Bodybuilding UGA</p>
+          </div>
+          <p class="entry__date">2024 – 2026</p>
+        </header>
+        <ul class="entry__points">
+          <li>Grew membership from ~60 to over 400, and event attendance from ~20 to nearly 100, over two years.</li>
+          <li>Hosted 8× Mr. Olympia Lee Haney as headline guest at the club's largest event.</li>
+          <li>Managed an officer team and coordinated event logistics, sponsorships, and recurring programming.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Contact ──────────────────────────────────────────── -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">05</span> Contact</h2>
+      <p class="contact__lead">
+        I'm looking for entry-level software engineering roles in the Atlanta metro.
+        The fastest way to reach me is email.
+      </p>
+      <a class="btn btn--primary btn--lg" href="mailto:mattharpur@outlook.com">mattharpur@outlook.com</a>
+      <ul class="contact__links">
+        <li><a href="https://github.com/mattharpur" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/mattharpur" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="tel:+14046621050">404-662-1050</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Built with plain HTML and CSS. No frameworks, no build step.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

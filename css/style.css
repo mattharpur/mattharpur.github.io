@@ -1,0 +1,634 @@
+/* ==========================================================
+   Matthew Harpur — portfolio
+   Single stylesheet. Light + dark, no framework.
+   ========================================================== */
+
+/* ── Palette ─────────────────────────────────────────────────
+   UGA: Bulldog Red #BA0C2F, Arch Black, Chapel Bell White.
+   Red carries every interactive element; black is the counter-field
+   in the hero and the emphasis ink. The brand values are fixed; the
+   light and dark themes shift the *usage* colours (--accent, rules)
+   to keep text above 4.5:1 on whichever background is behind it.
+   ──────────────────────────────────────────────────────────── */
+:root {
+  --uga-red:   #ba0c2f;
+  --uga-black: #000000;
+  --uga-white: #ffffff;
+
+  --bg:        #ffffff;
+  --bg-alt:    #faf6f7;
+  --text:      #191416;
+  --text-dim:  #5d5457;
+  --border:    #ece2e4;
+  --accent:      var(--uga-red);    /* 6.6:1 on white */
+  --accent-dim:  #f9e7ea;
+  --chip-bg:     #f4edee;
+
+  --rule-1: var(--uga-red);
+  --rule-2: var(--uga-black);
+  --rule-3: var(--uga-red);
+  --code-ink: #8f1029;              /* deep bulldog red for inline code */
+  --tag-bg:  var(--uga-red);
+  --tag-ink: var(--uga-white);
+  --btn-ink: var(--uga-white);      /* white on bulldog red — 6.6:1 */
+
+  --shadow:    0 1px 2px rgba(46, 8, 16, .06), 0 8px 24px rgba(46, 8, 16, .07);
+  --radius:    0;
+  --maxw:      920px;
+}
+
+:root[data-theme="dark"] {
+  --bg:        #120e0f;
+  --bg-alt:    #181214;
+  --text:      #ece7e8;
+  --text-dim:  #a49a9d;
+  --border:    #2b2124;
+  --accent:      #ff6f7f;          /* 6.4:1 on --bg */
+  --accent-dim:  #331419;
+  --chip-bg:     #241a1c;
+
+  --rule-2: var(--uga-white);
+  --code-ink: #ff97a3;
+  --btn-ink: var(--uga-black);      /* the red brightens on dark, so the ink flips — 7.8:1 */
+
+  --shadow:    0 1px 2px rgba(0, 0, 0, .45), 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #120e0f;
+    --bg-alt:    #181214;
+    --text:      #ece7e8;
+    --text-dim:  #a49a9d;
+    --border:    #2b2124;
+    --accent:      #ff6f7f;
+    --accent-dim:  #331419;
+    --chip-bg:     #241a1c;
+
+    --rule-2: var(--uga-white);
+    --code-ink: #ff97a3;
+    --btn-ink: var(--uga-black);
+
+    --shadow:    0 1px 2px rgba(0, 0, 0, .45), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background .2s ease, color .2s ease;
+}
+
+a { color: var(--accent); }
+
+code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .88em;
+  color: var(--code-ink);
+  background: var(--chip-bg);
+  padding: .1em .38em;
+  border-radius: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 12px; top: 12px;
+  z-index: 100;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── Hero: split field ───────────────────────────────────────
+   The hero is a fixed brand block — Bulldog Red with an Arch Black
+   panel on the right — so it does NOT shift between themes; only
+   the page below it does. The portrait straddles the seam.
+   ──────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 92svh;
+  background: var(--uga-red);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* The black panel. Behind everything in the hero. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 36%;
+  background: var(--uga-black);
+}
+@media (max-width: 900px) {
+  .hero::before { display: none; }
+}
+
+/* ── Nav: transparent, laid over the split ───────────────── */
+
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px clamp(24px, 5vw, 56px);
+}
+
+.nav__brand {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 500;
+  font-size: 1.02rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  color: #fff;
+}
+.nav__brand:hover { color: rgba(255, 255, 255, .75); }
+
+.nav__links {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  font-size: .93rem;
+}
+
+/* White works on both fields — red on narrow screens, the black panel
+   on wide — so the nav ink never has to flip. */
+.nav__links a {
+  color: rgba(255, 255, 255, .92);
+  text-decoration: none;
+}
+.nav__links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+.theme-toggle {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, .45);
+  color: #fff;
+  border-radius: 0;
+  width: 34px; height: 34px;
+  font-size: 15px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.theme-toggle:hover { border-color: #fff; }
+
+@media (max-width: 560px) {
+  .nav__links { display: none; }
+}
+
+/* ── Hero content ────────────────────────────────────────── */
+
+.hero__grid {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px clamp(24px, 5vw, 56px) 72px;
+}
+
+.hero__title {
+  font-size: clamp(3rem, 8.5vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 22px;
+}
+.hero__dot { color: var(--uga-black); }
+
+.hero__tagline {
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  color: rgba(255, 255, 255, .95);
+  max-width: 27em;
+  margin: 0 0 30px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 36em;
+  font-size: .88rem;
+  line-height: 1.6;
+  color: #f6e9ec;   /* warm near-white — 5.9:1 on the red */
+}
+.hero__facts p { margin: 0; }
+
+/* ── Portrait: straddles the seam ────────────────────────── */
+
+.hero__media {
+  position: relative;
+  justify-self: end;
+  width: min(400px, 100%);
+  margin: 0;
+}
+
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Offset white frame, mostly over the black side. */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(26px, 26px);
+  border: 2px solid rgba(255, 255, 255, .9);
+  z-index: 0;
+}
+
+/* Dot grid peeking out top-left, over the red. */
+.hero__media::before {
+  content: "";
+  position: absolute;
+  top: -38px; left: -48px;
+  width: 150px; height: 150px;
+  background-image: radial-gradient(rgba(255, 255, 255, .5) 1.5px, transparent 1.5px);
+  background-size: 15px 15px;
+}
+
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    padding-bottom: 56px;
+  }
+  .hero__media {
+    justify-self: start;
+    width: min(320px, 86%);
+  }
+  .hero__media::after { transform: translate(18px, 18px); }
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: .93rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-ink);
+}
+.btn--primary:hover { filter: brightness(1.07); }
+
+/* Hero variants — they sit on the fixed red, so their colours are
+   fixed too and ignore the theme. */
+.btn--black {
+  background: var(--uga-black);
+  border-color: var(--uga-black);
+  color: var(--uga-white);
+}
+.btn--black:hover { border-color: rgba(255, 255, 255, .6); transform: translateY(-1px); }
+
+.btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .5);
+  color: #fff;
+}
+.btn--ghost:hover { border-color: #fff; color: #fff; }
+
+.btn--lg { padding: 13px 26px; font-size: 1rem; }
+
+/* ── Sections ────────────────────────────────────────────── */
+
+.section { padding: 84px 0; }
+.section--alt {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section__title {
+  font-size: clamp(1.55rem, 3vw, 1.9rem);
+  letter-spacing: -.02em;
+  margin: 0 0 34px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.section__num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* ── About ───────────────────────────────────────────────── */
+
+.about {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 44px;
+}
+@media (max-width: 720px) {
+  .about { grid-template-columns: 1fr; gap: 32px; }
+}
+
+.about__text p { margin: 0 0 16px; color: var(--text-dim); }
+.about__text strong { color: var(--text); font-weight: 600; }
+
+.about__coursework {
+  font-size: .88rem;
+  line-height: 1.7;
+  border-left: 2px solid var(--border);
+  padding-left: 14px;
+}
+
+.label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.skillgroup { margin-bottom: 20px; }
+.skillgroup h3 {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--text-dim);
+  margin: 0 0 9px;
+  font-weight: 600;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.chips li {
+  background: var(--chip-bg);
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 3px 10px;
+  font-size: .84rem;
+  color: var(--text);
+}
+
+.chips--tech { margin-top: 16px; }
+.chips--tech li {
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: .76rem;
+}
+
+/* ── Entries (experience, leadership) ────────────────────── */
+
+.entry {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+}
+
+.entry__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.entry__role {
+  font-size: 1.15rem;
+  margin: 0 0 2px;
+  letter-spacing: -.01em;
+}
+
+.entry__org { margin: 0; color: var(--accent); font-size: .95rem; font-weight: 500; }
+
+.entry__date {
+  margin: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .82rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.entry__points {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-dim);
+}
+.entry__points li { margin-bottom: 9px; }
+.entry__points li::marker { color: var(--accent); }
+
+.entry__aside {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: .88rem;
+  color: var(--text-dim);
+}
+
+/* ── Project cards ───────────────────────────────────────── */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+/* The one big card on top, spanning both columns. */
+.card--featured {
+  grid-column: 1 / -1;
+  padding: 28px;
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+}
+
+.card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Single-link cards keep the link on the title row even on narrow screens;
+   the featured card has two links and is allowed to wrap. */
+.card:not(.card--featured) .card__head { flex-wrap: nowrap; }
+
+.card__links {
+  list-style: none;
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  font-size: .84rem;
+  white-space: nowrap;
+}
+.card__links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.card__links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.card__meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .76rem;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--tag-bg);
+  color: var(--tag-ink);
+  border-radius: 0;
+  padding: 1px 7px;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-right: 5px;
+}
+
+.card__title {
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+  letter-spacing: -.01em;
+}
+.card--featured .card__title { font-size: 1.3rem; margin-bottom: 0; }
+
+/* Technical breakdown inside the featured card. */
+.specs {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+.specs li {
+  border-top: 2px solid var(--rule-1);
+  padding-top: 12px;
+}
+.specs li:nth-child(2) { border-top-color: var(--rule-2); }
+.specs li:nth-child(3) { border-top-color: var(--rule-3); }
+.specs h4 {
+  margin: 0 0 6px;
+  font-size: .93rem;
+  font-weight: 600;
+}
+.specs p { margin: 0; font-size: .88rem !important; }
+
+.card p { margin: 0 0 12px; color: var(--text-dim); font-size: .94rem; }
+.card__note { font-size: .88rem !important; opacity: .85; }
+.card .chips--tech { margin-top: auto; }
+
+/* ── Contact ─────────────────────────────────────────────── */
+
+.contact__lead {
+  color: var(--text-dim);
+  max-width: 40em;
+  margin: 0 0 22px;
+}
+
+.contact__links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0;
+  margin: 26px 0 0;
+  font-size: .93rem;
+}
+.contact__links a { color: var(--text-dim); text-decoration: none; }
+.contact__links a:hover { color: var(--accent); }
+
+/* ── Footer ──────────────────────────────────────────────── */
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0;
+}
+.footer p {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--text-dim);
+}
